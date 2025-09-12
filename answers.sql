@@ -45,3 +45,4 @@ VALUES
 (103, 'Webcam', 1),
 (103, 'Monitor', 1);
 
+
