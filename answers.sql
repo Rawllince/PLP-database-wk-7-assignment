@@ -1,5 +1,18 @@
 -- Use the database
 USE salesdb;
+-- Transform productdetails_1 into 1NF
+SELECT 
+    OrderID,
+    CustomerName,
+    TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(Products, ',', n.n), ',', -1)) AS Product
+FROM productdetails_1
+JOIN (
+    SELECT 1 AS n UNION ALL
+    SELECT 2 UNION ALL
+    SELECT 3 UNION ALL
+    SELECT 4
+) n
+ON n.n <= 1 + LENGTH(Products) - LENGTH(REPLACE(Products, ',', ''));
 
 -- Step 1: Create the Orders_2NF table
 CREATE TABLE IF NOT EXISTS Orders_2NF (
@@ -31,3 +44,4 @@ VALUES
 (102, 'Keyboard', 1),
 (103, 'Webcam', 1),
 (103, 'Monitor', 1);
+
